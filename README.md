@@ -10,6 +10,8 @@ Run `node source/build.js site` from the repository root with Node 18 or later. 
 - The original nine themes, contact information and add-ons live in `source/data.js`.
 - The 28 additional designs, price rules and event programmes live in `source/collection.js`. The first style tag selects the programme.
 - `source/invitation.js` generates covers and sample invitations. `source/ornaments.js` builds the shared SVG artwork. The matching CSS and browser script live in `site/assets/invitation.css` and `site/assets/invitation.js`.
+- `source/finishes.js` sets the artwork, composition and opening motion for each new theme. Indices 0–7 select a panel in `atelier.webp` and 8–15 in `ceremony.webp`, left to right then top to bottom. Both sheets and the silk backdrop use original AI-generated artwork. Font licences are in `site/assets/fonts/`.
+- `site/assets/motion.js` handles pointer tilt, light particles and scroll reveals. The home carousel and saved designs use `site/assets/app.js`.
 - Preview locally with `python3 -m http.server 8080 --directory site`. Check the theme filters, demo, photo viewer and order summary before publishing.
 
 ## Turn on the growth features (all in `source/data.js`)
