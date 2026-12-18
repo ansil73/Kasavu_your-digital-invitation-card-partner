@@ -1,12 +1,16 @@
 # Kasavu Invites – professional multi-page site
-Static site (no backend). 15 pages: Home, Themes, 6 theme pages, Pricing, Order, FAQ, About & Contact, Terms, Privacy, Refunds, plus robots.txt and 404.
+Static site with 37 themes, each with its own details page and demo.
 
-## Publish (simplest)
-1. Netlify Drop (app.netlify.com/drop): drag this whole folder in. Or Cloudflare Pages / GitHub Pages.
-2. Open the link on your phone and test: menu, themes, order flow, Call/WhatsApp bar.
+## Build and publish
 
-## Edit prices, themes, contact details
-All content lives in `source/data.js`. Edit it, then run `node build.js dist` inside `source/` (needs Node.js), or send me the changes and I will rebuild.
+Run `node source/build.js site` from the repository root with Node 18 or later. Keep the existing `site/assets` and `site/demos` directories. Commit both the source and rebuilt pages. GitHub Pages publishes `site/` when main changes.
+
+## Edit themes
+
+- The original nine themes, contact information and add-ons live in `source/data.js`.
+- The 28 additional designs, price rules and event programmes live in `source/collection.js`. The first style tag selects the programme.
+- `source/invitation.js` generates covers and sample invitations. `source/ornaments.js` builds the shared SVG artwork. The matching CSS and browser script live in `site/assets/invitation.css` and `site/assets/invitation.js`.
+- Preview locally with `python3 -m http.server 8080 --directory site`. Check the theme filters, demo, photo viewer and order summary before publishing.
 
 ## Turn on the growth features (all in `source/data.js`)
 - `domain`: your final site address (e.g. https://yourname.in). Enables canonical tags, absolute WhatsApp preview image and sitemap.xml. Rebuild after setting it, then submit sitemap.xml in Google Search Console.
@@ -21,4 +25,4 @@ Buy a .in or .com, then in Netlify/Cloudflare add the custom domain and follow t
 Create a profile for "Kasavu Invites" (service business, Chirakkadavu, Kottayam), add phone +91 80781 02296, the site link, 5+ sample photos, services and prices; ask real customers for reviews.
 
 ## Still needed from you
-Delivery time, revision count, payment method/schedule and refund policy (pages currently say they are confirmed on WhatsApp before payment); Instagram handle; PIN code; GST number if registered; sample-couple permission for Archana & Gokul's photos; public demo links (the demo links go to private preview pages); a business email on your own domain later. Malayalam toggle covers the menu and home headline only; please proofread those strings in `build.js`.
+Delivery time, revision count, payment method/schedule and refund policy (pages currently say they are confirmed on WhatsApp before payment); Instagram handle; PIN code; GST number if registered; sample-couple permission for Archana & Gokul's photos; a business email on your own domain later. Malayalam toggle covers the menu and home headline only; please proofread those strings in `build.js`.
