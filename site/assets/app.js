@@ -79,7 +79,7 @@ function filter(){
   const q=$('#q').value.trim().toLowerCase(),s=$('#sty').value,p=+$('#prc').value,o=$('#srt').value;
   let n=0;
   cards.forEach(c=>{
-    const ok=c.dataset.n.includes(q)&&(!s||c.dataset.tg.split(' ').includes(s))&&(!p||+c.dataset.p<=p)&&(!onlySaved||saved.has(c.dataset.id));
+    const ok=c.dataset.n.includes(q)&&(!s||c.dataset.tg.split(' ').includes(s))&&(!p||+c.dataset.p===p)&&(!onlySaved||saved.has(c.dataset.id));
     c.hidden=!ok;
     n+=ok;
   });
