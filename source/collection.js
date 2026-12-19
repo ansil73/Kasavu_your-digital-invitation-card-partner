@@ -53,7 +53,7 @@ module.exports = designs.map(([n,style,motif,colors,photo],i)=>{
   const id=n.toLowerCase().replaceAll(' ','-'), tg=style.split(' ');
   const [c,ink,accent]=colors.split(' ').map(hex=>'#'+hex);
   const events=programmes[tg[0]];
-  return {n,id,tg:[...tg,'3D'],c,ink,accent,motif,events,photo:photos[photo],
+  return {n,id,tg:[...(tg[0]==='Modern'?tg:tg.slice(1)),'3D'],c,ink,accent,motif,events,photo:photos[photo],
     o:i+10,u:'demos/'+id+'/',...design,p:499,
     f:[openings[design.opening],events.join(' and ')+' schedule','Photo gallery with full-screen viewer','Directions, calendar and WhatsApp sharing']};
 });
